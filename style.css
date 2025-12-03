@@ -1,0 +1,253 @@
+/* ====================================
+   GLOBAL STYLING + FONTS
+===================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* Color Themes for Each Page */
+.page-home{
+    --accent:#c4a164;
+    --bg:#070707;
+    --text:#ffffff;
+    --card:#151515;
+}
+.page-events{
+    --accent:#9c66ff;
+    --bg:#120022;
+    --text:#f1e9ff;
+    --card:#1d0533;
+}
+.page-about{
+    --accent:#d4a94d;
+    --bg:#faf7ed;
+    --text:#222;
+    --card:#f0e9d7;
+}
+.page-gallery{
+    --accent:#00eaff;
+    --bg:#020d12;
+    --text:#caffff;
+    --card:#031a21;
+}
+.page-contact{
+    --accent:#ff5e95;
+    --bg:#1a0f14;
+    --text:#ffe8f0;
+    --card:#2d1b22;
+}
+
+/* ====================================
+   HEADER + NAVIGATION
+===================================== */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:#000000aa;
+    backdrop-filter:blur(10px);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-family:"Cinzel",serif;
+    font-size:28px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo::before{
+    content:"✦";
+    color:var(--accent);
+    animation:spin 5s linear infinite;
+}
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+nav a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+    transition:.3s;
+}
+nav a:hover{
+    color:var(--accent);
+}
+
+.menu-btn{
+    display:none;
+    font-size:28px;
+}
+@media(max-width:850px){
+    .menu-btn{
+        display:block;
+        cursor: pointer;
+    }
+    nav{
+        display:none;
+        position:absolute;
+        right:20px;
+        top:70px;
+        background:#000;
+        padding:20px;
+        flex-direction:column;
+        width:200px;
+    }
+    nav.show{
+        display:flex;
+    }
+}
+
+/* ====================================
+   HERO SECTIONS
+===================================== */
+.hero{
+    height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background-size:cover;
+    background-position:center;
+    animation:fadeIn 1.6s;
+}
+@keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+
+.hero-box{
+    background:rgba(0,0,0,0.55);
+    padding:50px 70px;
+    border-radius:15px;
+}
+
+/* Home Page Luxury Text Animation */
+.luxury-text{
+    font-size:40px;
+    animation:lux 6s infinite ease-in-out;
+}
+@keyframes lux{
+    0%{letter-spacing:3px; opacity:0.6;}
+    50%{letter-spacing:8px; opacity:1;}
+    100%{letter-spacing:3px; opacity:0.6;}
+}
+
+/* ====================================
+   GRID SECTIONS
+===================================== */
+.grid{
+    display:grid;
+    gap:25px;
+    padding:50px;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+
+.card{
+    padding:40px;
+    background:var(--card);
+    border:1px solid #333;
+    border-radius:12px;
+    text-align:center;
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-10px);
+    border-color:var(--accent);
+}
+
+/* ====================================
+   SCROLLABLE IMAGE SECTIONS (EVENTS)
+===================================== */
+.scroll-section{
+    padding:40px;
+}
+.scroll-container{
+    display:flex;
+    overflow-x:auto;
+    gap:20px;
+    padding-bottom:15px;
+}
+.scroll-container::-webkit-scrollbar{
+    height:8px;
+}
+.scroll-container::-webkit-scrollbar-thumb{
+    background:var(--accent);
+    border-radius:10px;
+}
+.scroll-img{
+    height:220px;
+    border-radius:15px;
+}
+
+/* ====================================
+   MASONRY GALLERY
+===================================== */
+.masonry{
+    padding:40px;
+    column-count:3;
+    column-gap:20px;
+}
+.masonry img{
+    width:100%;
+    margin-bottom:20px;
+    border-radius:15px;
+}
+
+/* ====================================
+   CONTACT FORM
+===================================== */
+.contact-box{
+    max-width:600px;
+    margin:auto;
+    padding:40px;
+    background:var(--card);
+    border-radius:15px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.contact-box input,
+.contact-box textarea{
+    padding:15px;
+    background:#00000055;
+    border:1px solid #333;
+    border-radius:8px;
+    color:var(--text);
+}
+
+.contact-info{
+    text-align:center;
+    margin-top:30px;
+}
+
+/* ====================================
+   FOOTER
+===================================== */
+footer{
+    text-align:center;
+    padding:40px;
+    background:#000;
+    color:#aaa;
+}
+footer a{
+    color:var(--accent);
+}
